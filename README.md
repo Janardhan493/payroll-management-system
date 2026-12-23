@@ -1,149 +1,52 @@
 # Payroll Management System
 
-A console-based Payroll Management System developed using **Java, JDBC, MySQL, and Maven**.
+A console-based payroll management project built with Java, JDBC, MySQL, and Maven. It demonstrates employee and salary record management, payroll calculations, payment status updates, and payslip output.
 
-## 📌 Project Overview
+## Features
 
-The Payroll Management System is designed to manage employee information, salary details, payroll generation, tax calculations, payment status, and payslip generation.
+- Add, list, find, and delete employee records.
+- Add and view salary details.
+- Generate payroll records.
+- Calculate gross salary, tax, deductions, and net salary.
+- View payroll records and update payment status.
+- Generate an employee payslip.
 
-The application follows a layered approach using Java classes, DAO classes, JDBC, and MySQL.
+## Technology
 
-## 🚀 Features
+- Java 17
+- JDBC and MySQL Connector/J
+- MySQL
+- Maven
+- JUnit 5 dependencies
 
-- Add Employee
-- View All Employees
-- Find Employee
-- Delete Employee
-- Add Salary
-- View Salary
-- Generate Payroll
-- Calculate Gross Salary
-- Calculate Tax
-- Calculate Total Deductions
-- Calculate Net Salary
-- View All Payroll Records
-- Update Payment Status
-- Generate Employee Payslip
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Java | Application development |
-| JDBC | Database connectivity |
-| MySQL | Database management |
-| Maven | Project and dependency management |
-| Git & GitHub | Version control |
-
-## 🏗️ Project Structure
+## Project structure
 
 ```text
-payroll-management-system
-│
-├── pom.xml
-├── .gitignore
-│
-├── src
-│   ├── main
-│   │   └── java
-│   │       └── com
-│   │           └── payroll
-│   │               ├── App.java
-│   │               ├── DBConnection.java
-│   │               ├── Employee.java
-│   │               ├── EmployeeDAO.java
-│   │               ├── Salary.java
-│   │               ├── SalaryDAO.java
-│   │               ├── Payroll.java
-│   │               ├── PayrollDAO.java
-│   │               ├── PayslipService.java
-│   │               ├── PayrollApplication.java
-│   │               └── PayrollTest.java
-│   │
-│   └── test
-│       └── java
-│           └── com
-│               └── payroll
-│                   └── AppTest.java
+src/main/java/com/payroll/
+├── PayrollApplication.java  # Application entry point
+├── DBConnection.java        # JDBC connection
+├── Employee.java
+├── EmployeeDAO.java
+├── Salary.java
+├── SalaryDAO.java
+├── Payroll.java
+├── PayrollDAO.java
+└── PayslipService.java
+```
 
+## Database setup
 
-
-🗄️ Database
-Database name:
-payroll_management
-
-Tables
-- employees
-- salaries
-- payroll
-Employee Table
-Stores employee information such as:
-- Employee ID
-- Employee Code
-- Name
-- Email
-- Phone
-- Department
-- Designation
-- Joining Date
-- Employment Status
-Salary Table
-Stores:
-- Basic Salary
-- HRA
-- Allowances
-- Deductions
-- Effective Date
-Payroll Table
-Stores:
-- Employee
-- Salary
-- Payroll Month
-- Payroll Year
-- Gross Salary
-- Tax
-- Total Deductions
-- Net Salary
-- Payment Status
-💰 Payroll Calculation
-The application calculates payroll using:
-Gross Salary = Basic Salary + HRA + Allowances
-
-Tax = Gross Salary × 10%
-
-Total Deductions = Existing Deductions + Tax
-
-Net Salary = Gross Salary - Total Deductions
-
-Example
-Basic Salary       : Rs. 30000
-HRA                : Rs. 1000
-Allowances         : Rs. 5000
-Existing Deduction : Rs. 2000
-
-Gross Salary       : Rs. 36000
-Tax (10%)          : Rs. 3600
-Total Deductions   : Rs. 5600
-Net Salary         : Rs. 30400
-
-▶️ How to Run
-Prerequisites
-Make sure the following are installed:
-- JDK 17 or higher
-- Maven
-- MySQL Server
-- Git
-1. Clone the Repository
-git clone https://github.com/Janardhan493/payroll-management-system.git
-
-2. Open the Project
-cd payroll-management-system
-
-3. Configure MySQL
 Create the database:
-CREATE DATABASE payroll_management;
 
-Create the required tables:
+```sql
+CREATE DATABASE payroll_management;
+```
+
+Create the `employees`, `salaries`, and `payroll` tables using the schema below:
+
+```sql
+USE payroll_management;
+
 CREATE TABLE employees (
     employee_id INT PRIMARY KEY AUTO_INCREMENT,
     employee_code VARCHAR(20) NOT NULL UNIQUE,
@@ -166,9 +69,7 @@ CREATE TABLE salaries (
     allowances DECIMAL(10,2) DEFAULT 0.00,
     deductions DECIMAL(10,2) DEFAULT 0.00,
     effective_from DATE NOT NULL,
-    FOREIGN KEY (employee_id)
-        REFERENCES employees(employee_id)
-        ON DELETE CASCADE
+    FOREIGN KEY (employee_id) REFERENCES employees(employee_id) ON DELETE CASCADE
 );
 
 CREATE TABLE payroll (
@@ -183,82 +84,60 @@ CREATE TABLE payroll (
     net_salary DECIMAL(10,2) NOT NULL,
     payment_status VARCHAR(20) DEFAULT 'PENDING',
     generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (employee_id)
-        REFERENCES employees(employee_id),
-    FOREIGN KEY (salary_id)
-        REFERENCES salaries(salary_id),
+    FOREIGN KEY (employee_id) REFERENCES employees(employee_id),
+    FOREIGN KEY (salary_id) REFERENCES salaries(salary_id),
     UNIQUE (employee_id, payroll_month, payroll_year)
 );
+```
 
-4. Build the Project
-mvn clean compile
+## Configure database credentials
 
-5. Run the Application
-mvn exec:java "-Dexec.mainClass=com.payroll.PayrollApplication"
+The application reads these environment variables:
 
-📋 Application Menu
-========================================
-       PAYROLL MANAGEMENT SYSTEM
-========================================
-1. Add Employee
-2. View All Employees
-3. Find Employee
-4. Delete Employee
-5. Add Salary
-6. View Salary
-7. Generate Payroll
-8. View All Payroll
-9. Update Payment Status
-10. Print Payslip
-0. Exit
-========================================
+- `DB_URL` (optional; defaults to `jdbc:mysql://localhost:3306/payroll_management`)
+- `DB_USERNAME` (required)
+- `DB_PASSWORD` (required)
 
-🧩 JDBC Concepts Used
-- JDBC Driver
-- Connection
-- PreparedStatement
-- ResultSet
-- SQLException
-- CRUD Operations
-- Foreign Keys
-- Transactions through database operations
-- Batch Processing
-- SQL Queries
-- DAO Pattern
-💡 OOP Concepts Used
-- Classes and Objects
-- Encapsulation
-- Constructors
-- Getters and Setters
-- Abstraction through DAO classes
-- Separation of responsibilities
-📄 Payslip
-The system generates a payslip containing:
-Employee Code
-Employee Name
-Department
-Designation
-Payroll Month
-Gross Salary
-Tax
-Total Deductions
-Net Salary
-Payment Status
-
-👨‍💻 Developer
-Janardhan
-GitHub:
-https://github.com/Janardhan493
-🔗 Repository
-https://github.com/Janardhan493/payroll-management-system
-
-Save and close Notepad.
-
-### Push README to GitHub
-
-Run:
+PowerShell (current terminal only):
 
 ```powershell
-git add README.md
-git commit -m "Add project README"
-git push
+$env:DB_URL = "jdbc:mysql://localhost:3306/payroll_management"
+$env:DB_USERNAME = "your_mysql_username"
+$env:DB_PASSWORD = "your_mysql_password"
+```
+
+Never commit real database credentials.
+
+## Build and run
+
+From the repository root:
+
+```powershell
+mvn clean compile
+mvn exec:java "-Dexec.mainClass=com.payroll.PayrollApplication"
+```
+
+The main class is `com.payroll.PayrollApplication`.
+
+## Payroll calculation
+
+The current implementation uses the following calculation approach:
+
+- Gross salary = basic salary + HRA + allowances
+- Tax = 10% of gross salary
+- Total deductions = existing deductions + tax
+- Net salary = gross salary - total deductions
+
+The 10% tax is a simplified project rule, not a representation of current statutory payroll tax calculations.
+
+## Learning topics demonstrated
+
+- Java classes, objects, encapsulation, and separation of responsibilities
+- JDBC `Connection`, `PreparedStatement`, and `ResultSet`
+- DAO-style data access
+- SQL CRUD operations and relational foreign keys
+- Maven-based dependency management
+
+## Author
+
+Janardhan — [GitHub](https://github.com/Janardhan493)
